@@ -1,2 +1,3 @@
 # Overhead
-idk, when i work on this fr fr i'll write smtng
+
+This is a live-flight-tracking project over spain with a ML model that predicts the flight arrival in el-prat bcn. 
