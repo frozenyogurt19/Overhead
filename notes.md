@@ -47,3 +47,24 @@ How im gonna use the aircraft data:-
 > (5) Where will the output go (screen, CSV or JSON), and why?
 
     - csv, as its easy to read, append, easy to work with pandas (data tables library).
+
+--------------------------------------
+
+> From (4) , baro_altitude and vertical_rate are the only columsn with empty values. since some planes that are on_ground have this cols empty instead of 0. 
+
+    - The empty cols are 10% of sampled data 
+
+> Update rate: 65 seconds theoreticaal and in practice also 64-67 seconds. Sometime the planes might send their data late.
+
+    - 65 seoncd misses info of any filgts the comes / leaves inside this window.
+
+> Data observations:
+
+    - if baro-alttitde or vertical_rate is empty  then on_ground mostly True
+
+    -  on_ground flips (True--->false--->True) possible if plane just driving on ground. 
+
+    - Data gaps:
+        - 25 dec some manually run data
+        - 39 hr gap b/ 25 and 27 dec  ( 27 when 24/7 run began)
+        - and 27 dec 24 /7 data runnin stopped for an hr ig

@@ -96,8 +96,8 @@ def parse_states(data):
         
 
 
-def save_to_csv(rows):
-    # append the rows to a CSV with a fetch timestamp, and write the header only if the file is new.
+def save_to_csv(rows): # csv simpler than df for this 24/7 run, we'll use df when we need to work with data 
+    # append the rows to a CSV  with a fetch timestamp, and write the header only if the file is new.
     
     # check if csv esits/ header exixts
     csv_exists =  os.path.exists("data/planes.csv")
@@ -133,32 +133,40 @@ def save_to_csv(rows):
 
      
 
-def main():
-    # calls all func in order of load_secrets -> get_token -> fetch_states -> parse_states ->  save_to_csv
+def main():     # calls all func in order of load_secrets -> get_token -> fetch_states -> parse_states ->  save_to_csv
+
+        
     client_id , client_secret = load_secrets()
     #print( client_id )
 
     token = get_token(client_id , client_secret)
     #  print( token )
-
-   
-#    try:
-#         all_states = fetch_states(token)
-#     except ValueError as error_name:
-#         print("error caught: ", error_name)
-#         if error_name.args[0] == 401: #new token
-#             new_token = get_token(client_id , client_secret)
-#             all_states = fetch_states(new_token)
-#         else: 
-#             raise
     
-    all_states = fetch_states(token)
-    # print( all_states )
 
-    planes_list_filtered = parse_states(all_states)
-    #print( planes_list_filtered )
 
-    save_to_csv(planes_list_filtered)
+    while True: # 24 / 7
+  
+    
+        # token expires every 30 mins, so we use 401 err to mae a new one 
+        try:
+            all_states = fetch_states(token)
+        except ValueError as error_name:
+            print("error caught: ", error_name)
+            if error_name.args[0] == 401: #new token
+                token = get_token(client_id , client_secret) # new token
+                all_states = fetch_states(token)
+                print("new token used ")
+            else: 
+                raise
+        
+        # print( all_states )
+
+        planes_list_filtered = parse_states(all_states)
+        #print( planes_list_filtered )
+
+        save_to_csv(planes_list_filtered)
+
+        time.sleep(65) # wait 65 sec beteween each requets so we have daya spreadout  throughout 1 day
     
        
 
