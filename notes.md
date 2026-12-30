@@ -68,3 +68,4 @@ How im gonna use the aircraft data:-
         - 25 dec some manually run data
         - 39 hr gap b/ 25 and 27 dec  ( 27 when 24/7 run began)
         - and 27 dec 24 /7 data runnin stopped for an hr ig
+        - 28 Dec  , 6 hr gap (14:00–20:14), lid closing issue
